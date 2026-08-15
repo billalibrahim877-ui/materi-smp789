@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi SMP - Kelas 7, 8, 9</title>
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
+
+        :root {
+            --bg: #f4f7fb; --bg-card: #ffffff; --text: #1e293b; --text-soft: #64748b;
+            --accent: #3b82f6; --accent2: #8b5cf6; --border: #e2e8f0; --hover: #f0f4ff;
+        }
+        body.dark {
+            --bg: #0f172a; --bg-card: #1e293b; --text: #e2e8f0; --text-soft: #94a3b8;
+            --accent: #60a5fa; --accent2: #a78bfa; --border: #334155; --hover: #1e3a5f;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--bg-card); border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.5rem;
+        }
+        .logo {
+            font-size: 1.6rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; cursor: pointer;
+        }
+        .nav-links { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+        .nav-links a {
+            text-decoration: none; color: var(--text); font-weight: 500;
+            padding: 0.4rem 1rem; border-radius: 30px; cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: white; }
+
+        .header-actions { display: flex; align-items: center; gap: 0.8rem; }
+        .search-box {
+            display: flex; align-items: center; background: var(--bg);
+            border: 1px solid var(--border); border-radius: 30px; padding: 0.3rem 0.8rem;
+        }
+        .search-box input {
+            border: none; background: transparent; outline: none;
+            color: var(--text); padding: 0.3rem 0.5rem; width: 160px;
+        }
+        .search-box button { background: none; border: none; cursor: pointer; color: var(--text-soft); font-size: 1.2rem; }
+        .theme-toggle {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+            width: 40px; height: 40px; display: flex; align-items: center;
+            justify-content: center; cursor: pointer; font-size: 1.2rem;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center; padding: 3rem 1rem 2rem;
+            background: radial-gradient(circle at 10% 30%, var(--accent) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, var(--accent2) 0%, transparent 30%);
+        }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; }
+        .hero p { font-size: 1.2rem; color: var(--text-soft); max-width: 600px; margin: 0 auto; }
+
+        /* ===== HOME - GRADE CARDS ===== */
+        .grade-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; margin: 2.5rem 0;
+        }
+        .grade-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 2rem 1.5rem; text-align: center; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .grade-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+        .grade-card .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+        .grade-card h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .grade-card p { color: var(--text-soft); margin-bottom: 1.5rem; }
+        .grade-card button {
+            background: var(--accent); color: white; border: none;
+            padding: 0.6rem 1.8rem; border-radius: 30px; font-weight: 600; cursor: pointer;
+        }
+        .grade-card button:hover { background: var(--accent2); }
+
+        /* ===== SUBJECT SECTION ===== */
+        .subject-section { display: none; margin: 2rem 0; }
+        .subject-section.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .subject-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; margin-bottom: 1.5rem; padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .subject-header h2 { font-size: 2rem; color: var(--accent); }
+        .back-btn {
+            background: var(--bg); border: 1px solid var(--border); color: var(--text);
+            padding: 0.5rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: 500;
+        }
+        .back-btn:hover { background: var(--accent); color: white; }
+
+        .subject-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;
+        }
+        .subject-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 1.2rem 1.5rem; transition: all 0.2s;
+        }
+        .subject-card:hover { border-color: var(--accent); background: var(--hover); }
+        .subject-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .subject-card h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+        .subject-card .desc { font-size: 0.9rem; color: var(--text-soft); margin-bottom: 0.7rem; }
+
+        .topics { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+        .topic-tag {
+            background: var(--bg); padding: 0.25rem 0.7rem; border-radius: 20px;
+            font-size: 0.75rem; color: var(--accent); border: 1px solid var(--border); cursor: default;
+        }
+        .topic-tag:hover { background: var(--accent); color: white; }
+
+        /* ===== SEARCH RESULTS ===== */
+        #search-results { padding: 2rem 0; }
+        .result-item {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1rem 1.5rem; margin-bottom: 0.8rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+        }
+        .result-item .grade-badge {
+            background: var(--accent); color: white; padding: 0.2rem 0.8rem;
+            border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-right: 0.8rem;
+        }
+        .result-item .subject-name { font-weight: 600; }
+        .result-item .topics-list { font-size: 0.85rem; color: var(--text-soft); }
+
+        footer {
+            text-align: center; padding: 2rem; background: var(--bg-card);
+            border-top: 1px solid var(--border); color: var(--text-soft); margin-top: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .header-inner { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .header-actions { justify-content: center; }
+            .search-box input { width: 120px; }
+            .hero h1 { font-size: 2rem; }
+            .subject-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo" onclick="showHome()">📘 MateriSMP</div>
+            <nav class="nav-links">
+                <a onclick="showHome()">Home</a>
+                <a onclick="showGrade(7)">Kelas 7</a>
+                <a onclick="showGrade(8)">Kelas 8</a>
+                <a onclick="showGrade(9)">Kelas 9</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari bab...">
+                    <button onclick="searchTopics()">🔍</button>
+                </div>
+                <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1>Materi SMP Lengkap</h1>
+        <p>Kelas 7, 8, dan 9 – semua mapel inti dan tambahan</p>
+    </section>
+
+    <main class="container">
+        <!-- HOME -->
+        <div id="home-section">
+            <div style="text-align:center; margin: 2rem 0 1rem;">
+                <h2 style="font-size:2rem;">Pilih Kelas</h2>
+                <p style="color: var(--text-soft);">Tersedia 9 mata pelajaran per kelas</p>
+            </div>
+            <div class="grade-grid">
+                <div class="grade-card" onclick="showGrade(7)">
+                    <div class="icon">🎒</div>
+                    <h2>Kelas 7</h2>
+                    <p>9 Mapel · 80+ Bab</p>
+                    <button>Lihat Materi</button>
+                </div>
+                <div class="grade-card" onclick="showGrade(8)">
+                    <div class="icon">📘</div>
+                    <h2>Kelas 8</h2>
+                    <p>9 Mapel · 80+ Bab</p>
+                    <button>Lihat Materi</button>
+                </div>
+                <div class="grade-card" onclick="showGrade(9)">
+                    <div class="icon">🎓</div>
+                    <h2>Kelas 9</h2>
+                    <p>9 Mapel · 80+ Bab</p>
+                    <button>Lihat Materi</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEMPAT KONTEN KELAS -->
+        <div id="subject-7" class="subject-section"></div>
+        <div id="subject-8" class="subject-section"></div>
+        <div id="subject-9" class="subject-section"></div>
+
+        <!-- HASIL PENCARIAN -->
+        <div id="search-results" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2>Hasil Pencarian</h2>
+                <button class="back-btn" onclick="clearSearch()">← Kembali</button>
+            </div>
+            <div id="result-container"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>📚 MateriSMP — Materi lengkap untuk siswa SMP</p>
+        <p style="font-size:0.85rem;">© 2024 MateriSMP</p>
+    </footer>
+
+    <script>
+        // ================== DATA MATERI (LENGKAP) ==================
+        const dataMateri = {
+            7: [
+                { icon:"🔢", mapel:"Matematika", desc:"Bilangan, Aljabar, Geometri, Statistika", topics:["Bilangan Bulat","Pecahan","Himpunan","Aljabar","Persamaan Linear","Perbandingan","Aritmetika Sosial","Garis dan Sudut","Segitiga dan Segiempat","Statistika"] },
+                { icon:"🧪", mapel:"IPA", desc:"Objek IPA, Klasifikasi, Ekosistem, Energi", topics:["Objek IPA dan Pengamatan","Klasifikasi Makhluk Hidup","Klasifikasi Materi","Ekosistem","Energi","Suhu dan Kalor","Wujud Zat","Lapisan Bumi","Interaksi Makhluk Hidup"] },
+                { icon:"🌍", mapel:"IPS", desc:"Keluarga, Sejarah, Keberagaman", topics:["Keluarga","Sejarah Diri","Kerajaan Hindu-Buddha","Kerajaan Islam","Keberagaman Budaya","Pemanfaatan SDA","Pasar","Interaksi Sosial"] },
+                { icon:"📝", mapel:"Bahasa Indonesia", desc:"Teks Deskripsi, Narasi, Prosedur", topics:["Teks Deskripsi","Teks Narasi","Teks Prosedur","Laporan Hasil Observasi","Puisi Rakyat","Fabel","Surat","Iklan"] },
+                { icon:"🇬🇧", mapel:"Bahasa Inggris", desc:"Greetings, Family, Simple Present", topics:["Greetings & Introductions","Family","Describing People","Describing Objects","Simple Present","There is/are","Daily Activities","Hobby","Telling Time"] },
+                { icon:"🏛️", mapel:"PPKn", desc:"Norma, UUD 1945, Bhinneka Tunggal Ika", topics:["Norma dan Keadilan","UUD 1945","Proklamasi","Bhinneka Tunggal Ika","Keberagaman Suku","Kerja Sama","Gotong Royong"] },
+                { icon:"🎨", mapel:"Seni Budaya", desc:"Seni Rupa, Musik, Tari, Teater", topics:["Seni Rupa Dua Dimensi","Seni Rupa Tiga Dimensi","Alat Musik Tradisional","Teknik Vokal","Gerak Tari","Iringan Tari","Teater Tradisional","Ekspresi Seni"] },
+                { icon:"🏃", mapel:"PJOK", desc:"Bola Besar, Bola Kecil, Atletik, Kebugaran", topics:["Basket","Sepak Bola","Bola Voli","Bola Kasti","Badminton","Lari Jarak Pendek","Lompat Jauh","Kebugaran Jasmani","Pemanasan dan Pendinginan"] },
+                { icon:"💻", mapel:"Prakarya (TIK)", desc:"Kerajinan, Budidaya, Pengolahan, Teknologi", topics:["Kerajinan Serat","Kerajinan Kayu","Budidaya Tanaman","Budidaya Ternak","Pengolahan Makanan","Pengolahan Minuman","Teknologi Informasi","Microsoft Office","Internet"] }
+            ],
+            8: [
+                { icon:"🔢", mapel:"Matematika", desc:"Fungsi, Garis, Lingkaran, Pythagoras", topics:["Koordinat Kartesius","Relasi dan Fungsi","Persamaan Garis Lurus","SPLDV","Teorema Pythagoras","Lingkaran","Bangun Ruang Sisi Datar","Statistika","Peluang"] },
+                { icon:"🧪", mapel:"IPA", desc:"Tekanan, Sistem Gerak, Cahaya", topics:["Tekanan Zat","Sistem Gerak Manusia","Sistem Pencernaan","Sistem Pernapasan","Sistem Ekskresi","Getaran dan Gelombang","Bunyi","Cahaya","Alat Optik","Gaya dan Hukum Newton"] },
+                { icon:"🌍", mapel:"IPS", desc:"ASEAN, Mobilitas, Kolonialisme", topics:["ASEAN","Mobilitas Sosial","Keragaman Sosial","Masalah Sosial","Kolonialisme","Pergerakan Nasional","Perdagangan Internasional"] },
+                { icon:"📝", mapel:"Bahasa Indonesia", desc:"Berita, Iklan, Eksposisi, Persuasi", topics:["Teks Berita","Iklan","Poster","Eksposisi","Tanggapan","Persuasi","Ulasan","Cerpen","Drama"] },
+                { icon:"🇬🇧", mapel:"Bahasa Inggris", desc:"Simple Past, Recount, Narrative", topics:["Simple Past","Recount Text","Present Continuous","Comparison","Descriptive Text","Narrative Text","Procedure Text","Report Text","Announcement"] },
+                { icon:"🏛️", mapel:"PPKn", desc:"Pancasila, UUD 1945, NKRI", topics:["Pancasila sebagai Dasar Negara","UUD 1945","NKRI","Semangat Kebangsaan","Patriotisme","Globalisasi","Otonomi Daerah"] },
+                { icon:"🎨", mapel:"Seni Budaya", desc:"Seni Lukis, Musik Ansambel, Tari Tradisional", topics:["Teknik Melukis","Seni Grafis","Ansambel Musik","Menyanyikan Lagu Daerah","Tari Tradisional Daerah","Properti Tari","Bermain Peran","Pementasan Teater"] },
+                { icon:"🏃", mapel:"PJOK", desc:"Permainan Bola, Atletik, Senam, Renang", topics:["Permainan Sepak Bola","Bola Voli","Bola Basket","Softball","Tolak Peluru","Lempar Lembing","Senam Lantai","Senam Irama","Renang Gaya Bebas","Dasar-dasar Selamat"] },
+                { icon:"💻", mapel:"Prakarya (TIK)", desc:"Kerajinan, Budidaya, Pengolahan, Komputer", topics:["Kerajinan Limbah Keras","Budidaya Ikan Air Tawar","Pengolahan Serealia","Teknologi Listrik","Sistem Operasi Komputer","Spreadsheet","Desain Grafis","Email dan Internet"] }
+            ],
+            9: [
+                { icon:"🔢", mapel:"Matematika", desc:"Perpangkatan, Kuadrat, Transformasi", topics:["Perpangkatan dan Bentuk Akar","Barisan dan Deret","Persamaan Kuadrat","Transformasi","Kesebangunan","Bangun Ruang Sisi Lengkung","Statistika","Peluang"] },
+                { icon:"🧪", mapel:"IPA", desc:"Listrik, Magnet, Bioteknologi, Tata Surya", topics:["Listrik Statis","Listrik Dinamis","Magnet","Bioteknologi","Sistem Tata Surya","Pewarisan Sifat","Evolusi","Mikrobiologi","Energi Alternatif"] },
+                { icon:"🌍", mapel:"IPS", desc:"Globalisasi, Perdagangan, Modernisasi", topics:["Globalisasi","Perdagangan Internasional","Modernisasi","Konflik Sosial","Integrasi Sosial","Ekonomi Kreatif","Pasar Modal","Perpajakan"] },
+                { icon:"📝", mapel:"Bahasa Indonesia", desc:"Laporan, Pidato, Cerpen, Diskusi", topics:["Teks Laporan","Teks Pidato","Teks Cerpen","Teks Diskusi","Teks Tanggapan","Teks Eksemplum","Teks Biografi","Teks Eksplanasi"] },
+                { icon:"🇬🇧", mapel:"Bahasa Inggris", desc:"Present Perfect, Reported, Passive", topics:["Present Perfect","Reported Speech","Passive Voice","Conditional Sentence","Narrative Text","Hortatory Exposition","Analytical Exposition","Review Text","Advertisement"] },
+                { icon:"🏛️", mapel:"PPKn", desc:"Ancaman NKRI, Demokrasi, HAM", topics:["Ancaman NKRI","Persatuan dan Kesatuan","Pembukaan UUD 1945","Sistem Pemerintahan","Otonomi Daerah","HAM","Demokrasi"] },
+                { icon:"🎨", mapel:"Seni Budaya", desc:"Seni Lukis Modern, Musik Kreatif, Tari Kreasi", topics:["Lukisan Modern","Seni Patung","Musik Kontemporer","Penciptaan Lagu","Tari Kreasi Baru","Merancang Pementasan","Teater Kreatif","Kritik Seni"] },
+                { icon:"🏃", mapel:"PJOK", desc:"Olahraga, Kebugaran, Renang, Pertolongan Pertama", topics:["Sepak Bola Lanjutan","Bola Voli Lanjutan","Bola Basket Lanjutan","Lari Estafet","Lompat Tinggi","Senam Aerobik","Renang Gaya Punggung","Dasar-dasar P3K","Kesehatan Reproduksi","Pola Hidup Sehat"] },
+                { icon:"💻", mapel:"Prakarya (TIK)", desc:"Kerajinan, Rekayasa, Budidaya, Pengolahan", topics:["Kerajinan Multimedia","Rekayasa Elektronika","Budidaya Sayur Hidroponik","Pengolahan Hasil Peternakan","Kewirausahaan","Pengenalan AI","Pemrograman Dasar","Jaringan Komputer"] }
+            ]
+        };
+
+        // ================== FUNGSI RENDER ==================
+        function renderSubjects(grade) {
+            const container = document.getElementById(`subject-${grade}`);
+            const data = dataMateri[grade];
+            let html = `<div class="subject-header">
+                <h2>Kelas ${grade} SMP</h2>
+                <button class="back-btn" onclick="showHome()">← Back</button>
+            </div>`;
+            html += `<div class="subject-grid">`;
+            data.forEach(item => {
+                html += `
+                    <div class="subject-card">
+                        <div class="icon">${item.icon}</div>
+                        <h3>${item.mapel}</h3>
+                        <p class="desc">${item.desc}</p>
+                        <div class="topics">
+                            ${item.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        // ================== NAVIGASI ==================
+        function showHome() {
+            document.querySelectorAll('.subject-section').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+            document.getElementById('search-results').style.display = 'none';
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('hero').style.display = 'block';
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        }
+
+        function showGrade(grade) {
+            renderSubjects(grade);
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('search-results').style.display = 'none';
+
+            document.querySelectorAll('.subject-section').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+
+            const target = document.getElementById(`subject-${grade}`);
+            target.classList.add('active');
+            target.style.display = 'block';
+
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                if (a.textContent.includes(grade)) a.classList.add('active');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ================== PENCARIAN ==================
+        function searchTopics() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) { clearSearch(); return; }
+
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('hero').style.display = 'none';
+            document.querySelectorAll('.subject-section').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+
+            const results = [];
+            for (const grade in dataMateri) {
+                dataMateri[grade].forEach(mapel => {
+                    const matchMapel = mapel.mapel.toLowerCase().includes(query);
+                    const matchTopic = mapel.topics.some(t => t.toLowerCase().includes(query));
+                    if (matchMapel || matchTopic) {
+                        results.push({ kelas: grade, mapel: mapel.mapel, icon: mapel.icon, topics: mapel.topics });
+                    }
+                });
+            }
+
+            const container = document.getElementById('result-container');
+            const resultsDiv = document.getElementById('search-results');
+
+            if (results.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-soft);">Tidak ditemukan. Coba kata kunci lain.</p>';
+            } else {
+                let html = '';
+                results.forEach(item => {
+                    html += `
+                        <div class="result-item">
+                            <div>
+                                <span class="grade-badge">Kelas ${item.kelas}</span>
+                                <span class="subject-name">${item.icon} ${item.mapel}</span>
+                                <div class="topics-list">${item.topics.join(' · ')}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            resultsDiv.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('search-results').style.display = 'none';
+            showHome();
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchTopics();
+        });
+
+        // ================== MODE GELAP ==================
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') document.body.classList.add('dark');
+        })();
+
+        // ================== INISIALISASI ==================
+        showHome();
+    </script>
+</body>
+</html>
